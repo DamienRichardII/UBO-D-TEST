@@ -5,6 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>UBO DROP</title>
     <meta name="description" content="UBO DROP : réservez un barber, coiffeuse, manucure ou prestataire beauté à domicile ou en salon. Service style Uber pour la beauté.">
+    <link rel="icon" type="image/jpeg" href="/assets/logo-ubodrop.jpeg">
+    <link rel="apple-touch-icon" href="/assets/logo-ubodrop.jpeg">
+
+    <meta property="og:title" content="UBO DROP">
+    <meta property="og:description" content="Réserve un professionnel beauté & barber à domicile en quelques minutes.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ubo-drop-violet.vercel.app/">
+    <meta property="og:image" content="https://ubo-drop-violet.vercel.app/assets/logo-ubodrop.jpeg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="UBO DROP">
+    <meta name="twitter:description" content="Réserve un professionnel beauté & barber à domicile en quelques minutes.">
+    <meta name="twitter:image" content="https://ubo-drop-violet.vercel.app/assets/logo-ubodrop.jpeg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -173,39 +186,23 @@
             min-height: 650px; max-height: 1000px;
             overflow: hidden; display: flex;
             align-items: center; justify-content: center;
+            background-image: url('assets/img/hero-ubodrop-luxury.jpeg');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
         }
         .hero-bands {
-            position: absolute; inset: 0;
-            display: flex; width: 140%; left: -20%;
-            transform: skewX(-12deg);
+            display: none;
         }
         .hero-band {
-            flex: 1; height: 100%;
-            background-size: cover; background-position: center;
-            position: relative;
-            filter: brightness(0.95) contrast(1.05);
+            display: none;
         }
-        .hero-band::after {
-            content: ''; position: absolute; inset: 0;
-            background: linear-gradient(180deg,
-                rgba(212,184,232,0.2) 0%,
-                rgba(212,184,232,0.1) 40%,
-                rgba(212,184,232,0.4) 80%,
-                rgba(243,236,248,0.95) 100%);
-        }
-        .hero-band:nth-child(1) { background-image: url('assets/img/hero-nails.jpeg'); }
-        .hero-band:nth-child(2) { background-image: url('assets/img/hero-barber.jpeg'); }
-        .hero-band:nth-child(3) { background-image: url('assets/img/hero-scalpcare.webp'); }
-        .hero-band:nth-child(4) { background-image: url('assets/img/hero-beauty.jpg'); }
-        .hero-band + .hero-band { margin-left: 4px; }
 
         .hero-overlay {
             position: absolute; inset: 0;
-            background: linear-gradient(180deg,
-                rgba(243,236,248,0.3) 0%,
-                rgba(243,236,248,0.0) 30%,
-                rgba(243,236,248,0.5) 70%,
-                rgba(243,236,248,1) 100%);
+            background: transparent;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
             z-index: 2;
         }
         .hero-content {
@@ -223,12 +220,14 @@
             background: rgba(255,255,255,0.55);
             border: 1px solid rgba(180, 142, 208, 0.25);
             color: var(--violet-deep);
-            font-size: 0.82rem;
+            font-size: clamp(0.72rem, 2vw, 0.82rem);
             font-weight: 600;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.045em;
             text-transform: uppercase;
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
+            white-space: nowrap;
+            max-width: max-content;
         }
         .hero-title {
             font-family: 'Playfair Display', serif;
@@ -572,22 +571,11 @@
             .hero-subtitle { max-width: 330px; margin-bottom: 26px; }
             .btn-open-app { padding: 10px 16px; font-size: 0.78rem; }
             .hero-cta { padding: 15px 28px; }
-            .hero-bands { display: flex; gap: 0; width: 100%; left: 0; transform: none; }
-            .hero-band {
-                flex: 1 1 50%;
-                width: 50%;
-                height: 100%;
-                border-radius: 0;
-                transform: none;
-                margin: 0;
-                background-size: cover;
-                background-repeat: no-repeat;
+            .hero {
+                background-position: 68% center;
             }
-            .hero-band:nth-child(1) { background-image: url('assets/img/hero-barber.jpeg'); background-position: center; }
-            .hero-band:nth-child(2) { background-image: url('assets/img/hero-beauty.jpg'); background-position: center top; }
-            .hero-band:nth-child(3),
-            .hero-band:nth-child(4) { display: none; }
-            .hero-band + .hero-band { margin-left: 0; }
+            .hero-bands { display: none; }
+            .hero-band { display: none; }
             .hero-logo { width: 80px; height: 80px; border-radius: 20px; }
             .section { padding: 60px 16px; }
             .steps-grid { grid-template-columns: 1fr; }
@@ -602,6 +590,7 @@
             .header-logo img { width: 34px; height: 34px; }
             .header-logo span { font-size: 1rem; letter-spacing: 0.06em; }
             .btn-open-app { padding: 9px 14px; font-size: 0.74rem; }
+            .hero { background-position: 70% center; }
             .hero-content { margin-top: 30px; }
             .hero-welcome { padding: 7px 14px; }
             .hero-title { font-size: 2.25rem; letter-spacing: 0.07em; }
@@ -637,9 +626,8 @@
         </div>
         <div class="hero-overlay"></div>
         <div class="hero-content">
-            <div class="hero-welcome">Bienvenue chez UBO DROP</div>
-            <h1 class="hero-title">UBO <span>DROP</span></h1>
-            <p class="hero-subtitle">Réservez un barber, une coiffeuse ou un professionnel beauté premium à domicile, chez le pro ou en salon.</p>
+            <div class="hero-welcome">Bienvenue chez UBO DROP</div><br><br>
+            
             <a href="./app.html" class="hero-cta">
                 Découvrir l'app
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
